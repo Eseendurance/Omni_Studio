@@ -11,6 +11,7 @@ interface DashboardLayoutProps {
   toggleTheme: () => void;
   credits: number;
   onOpenPaystack: () => void;
+  onNavigateLanding?: () => void;
 }
 
 export default function DashboardLayout({
@@ -21,6 +22,7 @@ export default function DashboardLayout({
   toggleTheme,
   credits,
   onOpenPaystack,
+  onNavigateLanding,
 }: DashboardLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -32,12 +34,14 @@ export default function DashboardLayout({
         credits={credits}
         onOpenPaystack={onOpenPaystack}
         onToggleSidebar={() => setSidebarOpen((p) => !p)}
+        onNavigateLanding={onNavigateLanding}
       />
       <Navbar
         activeView={activeView}
         onNavigate={onNavigate}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
+        onNavigateLanding={onNavigateLanding}
       />
       <main className="lg:ml-64 min-h-[calc(100vh-4rem)] p-4 lg:p-6 transition-all duration-300">
         {children}
@@ -45,3 +49,4 @@ export default function DashboardLayout({
     </div>
   );
 }
+

@@ -4,180 +4,125 @@
 
 @layer base {
   :root {
-    --brand-cyan: #06b6d4;
-    --brand-emerald: #10b981;
-    --brand-amber: #f59e0b;
-    --brand-purple: #6366f1;
+    --bg-cream: #FDFBF7;
+    --primary-coral: #FF6B4A;
+    --secondary-slate: #1E293B;
   }
 
   html {
     scroll-behavior: smooth;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   body {
-    @apply transition-colors duration-300;
+    @apply transition-colors duration-200 bg-[#FDFBF7] text-slate-900 font-sans antialiased;
   }
 
-  /* Custom scrollbar */
+  /* Warm Custom Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-transparent;
+    background: #F7F4EC;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-slate-700 rounded-full;
+    background: #CBD5E1;
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-slate-600;
+    background: #94A3B8;
   }
 }
 
 @layer components {
-  .glass-card {
-    @apply bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-2xl;
+  /* Warm Human-Centric Cards */
+  .warm-card {
+    @apply bg-white border border-slate-200/90 rounded-2xl shadow-warm-sm transition-all duration-200;
   }
 
-  .glass-card-light {
-    @apply bg-white/80 backdrop-blur-xl border border-slate-200 rounded-2xl;
+  .warm-card-hover {
+    @apply warm-card hover:border-coral-200 hover:shadow-warm-md transition-all duration-200;
   }
 
-  .gradient-border {
-    position: relative;
-    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(99, 102, 241, 0.1));
-    border: 1px solid transparent;
-    background-clip: padding-box;
+  .warm-card-interactive {
+    @apply warm-card hover:border-coral-300 hover:shadow-warm-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer;
   }
 
-  .gradient-border::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, #06b6d4, #6366f1);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+  .warm-panel {
+    @apply bg-[#FAF8F2] border border-amber-100/80 rounded-2xl p-6;
   }
 
-  .btn-primary {
-    @apply px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white font-medium rounded-lg 
-           transition-all duration-200 flex items-center gap-2 text-sm
-           shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40;
+  /* Primary Coral & Warm Action Buttons */
+  .btn-coral {
+    @apply px-5 py-2.5 bg-gradient-to-r from-[#FF6B4A] to-[#FF8566] hover:from-[#E85230] hover:to-[#FF6B4A] 
+           text-white font-semibold rounded-xl transition-all duration-200 flex items-center justify-center gap-2 text-sm
+           shadow-coral-glow hover:shadow-lg hover:shadow-coral-500/30 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none;
   }
 
-  .btn-secondary {
-    @apply px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium rounded-lg 
-           transition-all duration-200 flex items-center gap-2 text-sm border border-slate-700;
+  .btn-warm-secondary {
+    @apply px-4 py-2.5 bg-white hover:bg-[#F7F4EC] text-slate-800 font-medium rounded-xl 
+           transition-all duration-200 flex items-center justify-center gap-2 text-sm border border-slate-200
+           hover:border-slate-300 shadow-warm-sm active:scale-[0.98] disabled:opacity-50;
   }
 
-  .btn-emerald {
-    @apply px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg 
-           transition-all duration-200 flex items-center gap-2 text-sm
-           shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40;
+  .btn-warm-soft {
+    @apply px-3.5 py-2 bg-coral-50 hover:bg-coral-100 text-coral-700 font-semibold rounded-xl 
+           transition-all duration-200 flex items-center justify-center gap-1.5 text-xs border border-coral-200/60 active:scale-[0.98];
   }
 
-  .badge-cyan {
-    @apply px-2 py-0.5 bg-cyan-500/10 text-cyan-400 text-xs font-medium rounded-full border border-cyan-500/20;
+  .btn-warm-emerald {
+    @apply px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl 
+           transition-all duration-200 flex items-center justify-center gap-2 text-sm shadow-sm active:scale-[0.98];
   }
 
-  .badge-emerald {
-    @apply px-2 py-0.5 bg-emerald-500/10 text-emerald-400 text-xs font-medium rounded-full border border-emerald-500/20;
+  /* Human Badges */
+  .badge-coral {
+    @apply px-2.5 py-0.5 bg-coral-50 text-coral-600 text-xs font-semibold rounded-full border border-coral-200/70 inline-flex items-center gap-1;
   }
 
   .badge-amber {
-    @apply px-2 py-0.5 bg-amber-500/10 text-amber-400 text-xs font-medium rounded-full border border-amber-500/20;
+    @apply px-2.5 py-0.5 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200/70 inline-flex items-center gap-1;
   }
 
-  .badge-purple {
-    @apply px-2 py-0.5 bg-purple-500/10 text-purple-400 text-xs font-medium rounded-full border border-purple-500/20;
+  .badge-emerald {
+    @apply px-2.5 py-0.5 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full border border-emerald-200/70 inline-flex items-center gap-1;
   }
 
-  .input-field {
-    @apply w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 
-           placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/50 
-           focus:border-cyan-500 transition-all duration-200;
+  .badge-slate {
+    @apply px-2.5 py-0.5 bg-slate-100 text-slate-700 text-xs font-semibold rounded-full border border-slate-200 inline-flex items-center gap-1;
   }
 
-  .slider-track {
-    @apply w-full h-2 bg-slate-700 rounded-full appearance-none cursor-pointer;
+  /* Warm Inputs & Form Controls */
+  .input-warm {
+    @apply w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 
+           placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-coral-500/20 
+           focus:border-coral-500 transition-all duration-200 shadow-sm;
   }
 
-  .slider-thumb {
-    @apply appearance-none w-4 h-4 bg-cyan-500 rounded-full shadow-lg shadow-cyan-500/50 cursor-pointer;
+  .input-warm-lg {
+    @apply w-full px-5 py-3.5 bg-white border-2 border-slate-200 rounded-2xl text-slate-900 
+           placeholder-slate-400 text-base focus:outline-none focus:ring-4 focus:ring-coral-500/15 
+           focus:border-coral-500 transition-all duration-200 shadow-warm-sm;
   }
 
-  .timeline-track {
-    @apply h-12 bg-slate-800/50 rounded-lg border border-slate-700/50 relative overflow-hidden;
-  }
-
-  .kinetic-text {
-    animation: kineticBounce 0.6s ease-in-out infinite alternate;
-  }
-
-  @keyframes kineticBounce {
-    0% { transform: translateY(0) scale(1); }
-    100% { transform: translateY(-4px) scale(1.02); }
-  }
-
-  .pulse-dot {
-    @apply w-2 h-2 rounded-full;
-    animation: pulseDot 2s ease-in-out infinite;
-  }
-
-  @keyframes pulseDot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.5); }
-  }
-
+  /* Animation Utilities */
   .fade-in {
-    animation: fadeIn 0.3s ease-out;
+    animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .slide-in-right {
-    animation: slideInRight 0.3s ease-out;
+  .waveform-bar {
+    animation: waveBar 1.2s ease-in-out infinite alternate;
   }
 
-  @keyframes slideInRight {
-    from { opacity: 0; transform: translateX(20px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  .slide-in-up {
-    animation: slideInUp 0.3s ease-out;
-  }
-
-  @keyframes slideInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes waveBar {
+    0% { transform: scaleY(0.2); }
+    100% { transform: scaleY(1); }
   }
 }
 
-/* Light mode overrides */
-.light body {
-  @apply bg-slate-50 text-slate-900;
-}
-
-.light .glass-card {
-  @apply bg-white/90 border-slate-200;
-}
-
-.light .input-field {
-  @apply bg-slate-100 border-slate-300 text-slate-900 placeholder-slate-400;
-}
-
-.light .btn-secondary {
-  @apply bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300;
-}
-
-.light .timeline-track {
-  @apply bg-slate-100/50 border-slate-200/50;
-}

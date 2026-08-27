@@ -1,14 +1,30 @@
 // ─── Scene & Video Types ───
+export type AvatarPose = 'presenting' | 'analyzing' | 'explaining' | 'concluding' | 'welcoming';
+
 export interface VideoScene {
   sceneNumber: number;
   title: string;
   duration: string;
   voiceScript: string;
-  avatarPose: 'presenting' | 'analyzing' | 'explaining' | 'concluding' | 'welcoming' | string;
+  avatarPose: AvatarPose | string;
   visualizerCode: string;
+  pitch?: number;
+  rate?: number;
+  bgmVolume?: number;
 }
 
 export type AspectRatio = '16:9' | '9:16' | '1:1' | '4:5';
+
+export type SplitScreenLayout = 'pip' | 'split-50-50' | 'split-70-30';
+
+export type WatermarkPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center';
+
+export type KineticSubtitleStyle = 
+  | 'kinetic-pop' 
+  | 'neon-glow' 
+  | 'cyberpunk-highlight' 
+  | 'classic-clean' 
+  | 'minimalist';
 
 export interface VideoProject {
   id: string;
@@ -18,17 +34,45 @@ export interface VideoProject {
   createdAt: string;
   status: 'draft' | 'generating' | 'rendering' | 'exported';
   aspectRatio: AspectRatio;
+  layout?: SplitScreenLayout;
+}
+
+// ─── Avatar Types ───
+export interface AvatarProfile {
+  id: string;
+  name: string;
+  title: string;
+  role: string;
+  imageUrl: string;
+  isCustom?: boolean;
+  tag: string;
+  accentColor: string;
+  voiceId?: string;
 }
 
 // ─── Voice & Audio Types ───
-export type VoiceEmotion = 'hype' | 'storyteller' | 'energetic' | 'professional' | 'calm' | 'dramatic';
+export type VoiceEmotion = 'Professional' | 'Hype' | 'Storyteller' | 'Friendly' | 'Energetic' | 'Calm' | 'Dramatic';
+
+export type VoiceDialect = 
+  | 'English (US)' 
+  | 'English (UK)' 
+  | 'English (AU)' 
+  | 'English (NG)' 
+  | 'English (IN)' 
+  | 'English (CA)'
+  | 'Spanish'
+  | 'French'
+  | 'German'
+  | 'Japanese';
 
 export interface VoiceProfile {
   id: string;
   name: string;
   language: string;
-  gender: 'male' | 'female' | 'neutral';
+  dialect?: VoiceDialect;
+  gender: 'male' | 'female' | 'neutral' | 'Male' | 'Female' | 'Neutral';
   emotion: VoiceEmotion;
+  emotions?: VoiceEmotion[];
   sampleRate: number;
   accent?: string;
   previewUrl?: string;
@@ -42,50 +86,66 @@ export interface AudioRecording {
   blob?: Blob;
   url: string;
   duration: number;
-  waveformData: number[];
+  waveformData?: number[];
   createdAt: string;
 }
 
 // ─── Media Types ───
-export type MediaKind = 'video' | 'image' | 'audio';
+export type MediaKind = 'video' | 'image' | 'audio' | 'avatar' | 'brand';
 
 export interface MediaAsset {
   id: string;
   name: string;
-  type: MediaKind;
-  kind?: MediaKind;
+  type?: MediaKind;
+  kind: MediaKind;
   url: string;
   size: number;
   duration?: number;
   thumbnail?: string;
-  folderId: string;
-  folder?: string;
+  folderId?: string;
+  folder: string;
   tags: string[];
-  createdAt: string;
-  selected: boolean;
+  createdAt?: string;
+  addedAt?: string;
+  selected?: boolean;
 }
 
 export interface MediaFolder {
   id: string;
   name: string;
   parentId: string | null;
-  assetCount: number;
-  expanded: boolean;
-  assetIds?: string[];
+  assetCount?: number;
+  expanded?: boolean;
+  assetIds: string[];
 }
 
-// ─── Brand Kit Types ───
+// ─── Brand Kit & C2PA Provenance Types ───
+export interface C2PAMetadata {
+  enabled: boolean;
+  authorDid: string;
+  claimGenerator: string;
+  assertions: {
+    aiModel: string;
+    action: string;
+    timestamp: string;
+    sha256Hash: string;
+    verifiedSignature: boolean;
+  };
+}
+
 export interface BrandKit {
   id: string;
   name: string;
   primaryColor: string;
   secondaryColor: string;
   accentColor: string;
-  watermarkPosition: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center';
-  watermarkOpacity: number;
   fontHeading: string;
   fontBody: string;
+  watermarkPosition: WatermarkPosition;
+  watermarkOpacity: number;
+  watermarkScale: number;
   logoUrl?: string;
+  c2pa: C2PAMetadata;
 }
 
 // ─── Template & Batch Types ───
@@ -100,9 +160,11 @@ export interface ExportPreset {
 export interface SubtitlePreset {
   id: string;
   name: string;
-  style: 'kinetic-yellow' | 'neon-glow' | 'cyberpunk' | 'classic' | 'minimal';
+  style: KineticSubtitleStyle;
   fontSize: number;
   position: 'top' | 'center' | 'bottom';
+  fontColor: string;
+  highlightColor: string;
 }
 
 export interface BatchExportJob {
@@ -118,12 +180,15 @@ export interface BatchExportJob {
 }
 
 // ─── Shorts Types ───
-export interface ShortsPreset {
+export type ShortsPreset = 'Reddit Story' | 'Minecraft Gameplay' | 'AI Facts' | 'Fake Text Drama';
+
+export interface TimelineClip {
   id: string;
-  name: string;
-  description: string;
-  thumbnail: string;
-  tracks: TimelineTrack[];
+  start: number;
+  end?: number;
+  duration: number;
+  content: string;
+  color?: string;
 }
 
 export interface TimelineTrack {
@@ -133,15 +198,6 @@ export interface TimelineTrack {
   clips: TimelineClip[];
   muted: boolean;
   locked: boolean;
-}
-
-export interface TimelineClip {
-  id: string;
-  start: number;
-  end: number;
-  duration?: number;
-  content: string;
-  color: string;
 }
 
 // ─── Payment Types ───
@@ -157,12 +213,13 @@ export interface PaystackTransaction {
 
 export interface CreditTier {
   id: string;
-  name: string;
-  label?: string;
+  name?: string;
+  label: string;
   credits: number;
   price: number;
   currency: string;
-  popular: boolean;
+  popular?: boolean;
+  features?: string[];
 }
 
 // ─── GitHub Types ───
@@ -203,6 +260,8 @@ export interface AnalyticsData {
   creditsUsed: number;
   dailyViews: { date: string; views: number }[];
   platformBreakdown: { platform: string; views: number; color: string }[];
+  renderingStats: { date: string; count: number; avgTimeSec: number }[];
+  exportHistory: { id: string; name: string; type: string; format: string; timestamp: string; size: string }[];
 }
 
 // ─── Trust & Safety Types ───
@@ -218,7 +277,7 @@ export interface SafetyCheck {
 export interface EnhancementSettings {
   upscale4k: boolean;
   noiseRemoval: boolean;
-  subtitlePreset: SubtitlePreset['style'];
+  subtitlePreset: KineticSubtitleStyle;
   lutFilter: string;
   brightness: number;
   contrast: number;
@@ -233,9 +292,59 @@ export interface SystemDiagnostic {
   status: DiagnosticStatus;
   latency: number;
   lastChecked: string;
+// ─── Visual Gallery & Curated Asset Types ───
+export type VisualSource = 'unsplash' | 'pinterest' | 'google-web';
+
+export interface VisualAssetItem {
+  id: string;
+  title: string;
+  category: string;
+  source: VisualSource;
+  sourceLabel: string;
+  imageUrl: string;
+  thumbUrl: string;
+  author: string;
+  authorUrl?: string;
+  aspectRatio: AspectRatio;
+  tags: string[];
+  dimensions?: string;
+  description: string;
+}
+
+export interface CuratedVisualCategory {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  count: number;
+}
+
+export interface WebsiteAnalysisResult {
+  url: string;
+  title: string;
+  description: string;
+  favicon?: string;
+  ogImage?: string;
+  brandColors?: string[];
+  features: { title: string; desc: string }[];
+  suggestedScript: string;
 }
 
 // ─── Navigation Types ───
+export type AppMode = 'landing' | 'studio';
+
+export type LandingPageViewId = 
+  | 'home' 
+  | 'website-video' 
+  | 'trending-shorts' 
+  | 'voice-audio' 
+  | 'gallery' 
+  | 'solutions' 
+  | 'features' 
+  | 'playground' 
+  | 'pricing' 
+  | 'docs';
+
 export type ViewId =
   | 'website-video'
   | 'trending-shorts'
@@ -247,10 +356,8 @@ export type ViewId =
   | 'analytics'
   | 'trust-safety'
   | 'settings'
-  | 'chatbot'
   | 'ai-chatbot'
-  | 'recent-activity'
-  | 'distribution';
+  | 'recent-activity';
 
 // ─── Toast Types ───
 export type ToastType = 'success' | 'error' | 'info' | 'warning';
@@ -264,6 +371,8 @@ export interface Toast {
 
 // ─── App State ───
 export interface AppState {
+  appMode: AppMode;
+  landingPage: LandingPageViewId;
   currentView: ViewId;
   theme: 'dark' | 'light';
   credits: number;
@@ -272,3 +381,4 @@ export interface AppState {
   showPaystackCheckout: boolean;
   githubConnection: GitHubConnection;
 }
+

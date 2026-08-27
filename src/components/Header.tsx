@@ -7,6 +7,8 @@ import {
   Bell,
   Download,
   Menu,
+  Sparkles,
+  Globe,
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -15,6 +17,7 @@ interface HeaderProps {
   credits: number;
   onOpenPaystack: () => void;
   onToggleSidebar: () => void;
+  onNavigateLanding?: () => void;
 }
 
 export default function Header({
@@ -23,6 +26,7 @@ export default function Header({
   credits,
   onOpenPaystack,
   onToggleSidebar,
+  onNavigateLanding,
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-slate-800 bg-slate-950/90 backdrop-blur-xl">
@@ -35,23 +39,39 @@ export default function Header({
           >
             <Menu className="w-5 h-5 text-slate-400" />
           </button>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center">
+          <div
+            className="flex items-center gap-2.5 cursor-pointer group"
+            onClick={onNavigateLanding}
+            title="Return to Landing Showcase"
+          >
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
               <Download className="w-4 h-4 text-white" />
             </div>
             <div className="hidden sm:block">
-              <h1 className="text-sm font-bold text-slate-100 leading-tight">
-                Omnimedia AI Studio
+              <h1 className="text-sm font-bold text-slate-100 leading-tight flex items-center gap-1.5">
+                <span>Omnimedia AI Studio</span>
+                <span className="badge-cyan text-[9px] px-1.5 py-0">v2.0</span>
               </h1>
               <p className="text-[10px] text-slate-500 leading-tight">
-                Powered by Brief Group
+                Enterprise Creative Suite
               </p>
             </div>
           </div>
         </div>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Landing Portal Link */}
+          {onNavigateLanding && (
+            <button
+              onClick={onNavigateLanding}
+              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20 transition-all text-xs font-semibold"
+            >
+              <Globe className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Landing Showcase</span>
+            </button>
+          )}
+
           {/* Credits */}
           <button
             onClick={onOpenPaystack}
@@ -92,3 +112,4 @@ export default function Header({
     </header>
   );
 }
+

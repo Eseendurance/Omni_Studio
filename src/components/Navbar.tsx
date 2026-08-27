@@ -13,6 +13,8 @@ import {
   MessageSquare,
   Clock,
   X,
+  Globe,
+  Sparkles,
 } from 'lucide-react';
 import type { ViewId } from '../types';
 import { clsx } from 'clsx';
@@ -22,6 +24,7 @@ interface NavbarProps {
   onNavigate: (view: ViewId) => void;
   isOpen: boolean;
   onClose: () => void;
+  onNavigateLanding?: () => void;
 }
 
 const NAV_ITEMS: { id: ViewId; label: string; icon: React.ElementType; accent: string }[] = [
@@ -39,7 +42,13 @@ const NAV_ITEMS: { id: ViewId; label: string; icon: React.ElementType; accent: s
   { id: 'settings', label: 'Settings', icon: Settings, accent: 'text-slate-400' },
 ];
 
-export default function Navbar({ activeView, onNavigate, isOpen, onClose }: NavbarProps) {
+export default function Navbar({
+  activeView,
+  onNavigate,
+  isOpen,
+  onClose,
+  onNavigateLanding,
+}: NavbarProps) {
   return (
     <>
       {/* Mobile Overlay */}
@@ -53,59 +62,83 @@ export default function Navbar({ activeView, onNavigate, isOpen, onClose }: Navb
       {/* Sidebar */}
       <aside
         className={clsx(
-          'fixed top-16 left-0 z-40 h-[calc(100vh-4rem)] w-64 bg-slate-900 border-r border-slate-800 transition-transform duration-300 lg:translate-x-0 overflow-y-auto',
+          'fixed top-16 left-0 z-40 h-[calc(100vh-4rem)] w-64 bg-slate-900 border-r border-slate-800 transition-transform duration-300 lg:translate-x-0 overflow-y-auto flex flex-col justify-between',
           isOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
-        {/* Close button mobile */}
-        <div className="flex items-center justify-between p-4 lg:hidden">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-            Navigation
-          </span>
-          <button onClick={onClose} className="p-1 rounded hover:bg-slate-800">
-            <X className="w-4 h-4 text-slate-400" />
-          </button>
-        </div>
+        <div>
+          {/* Close button mobile */}
+          <div className="flex items-center justify-between p-4 lg:hidden">
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              Navigation
+            </span>
+            <button onClick={onClose} className="p-1 rounded hover:bg-slate-800">
+              <X className="w-4 h-4 text-slate-400" />
+            </button>
+          </div>
 
-        {/* Nav Items */}
-        <nav className="px-3 py-2 space-y-0.5">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeView === item.id;
-            return (
+          {/* Quick Landing Page link banner */}
+          {onNavigateLanding && (
+            <div className="px-3 pt-3 pb-1">
               <button
-                key={item.id}
                 onClick={() => {
-                  onNavigate(item.id);
+                  onNavigateLanding();
                   onClose();
                 }}
-                className={clsx(
-                  'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200',
-                  isActive
-                    ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                )}
+                className="w-full flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold hover:border-cyan-400 transition-all group"
               >
-                <Icon className={clsx('w-4.5 h-4.5 flex-shrink-0', isActive ? 'text-cyan-400' : item.accent)} />
-                <span className="truncate">{item.label}</span>
-                {isActive && (
-                  <span className="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                )}
+                <div className="flex items-center gap-2">
+                  <Globe className="w-4 h-4 text-cyan-400 group-hover:rotate-45 transition-transform" />
+                  <span>Landing Showcase</span>
+                </div>
+                <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
               </button>
-            );
-          })}
-        </nav>
+            </div>
+          )}
+
+          {/* Nav Items */}
+          <nav className="px-3 py-2 space-y-0.5">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeView === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    onNavigate(item.id);
+                    onClose();
+                  }}
+                  className={clsx(
+                    'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200',
+                    isActive
+                      ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
+                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                  )}
+                >
+                  <Icon className={clsx('w-4.5 h-4.5 flex-shrink-0', isActive ? 'text-cyan-400' : item.accent)} />
+                  <span className="truncate">{item.label}</span>
+                  {isActive && (
+                    <span className="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
 
         {/* Bottom Info */}
-        <div className="mt-6 mx-3 p-3 rounded-xl bg-slate-800/50 border border-slate-700/50">
-          <p className="text-xs text-slate-500">
-            Omnimedia AI Studio Hub
-          </p>
-          <p className="text-[10px] text-slate-600 mt-0.5">
-            v2.0 — Brief Group
-          </p>
+        <div className="p-3 border-t border-slate-800/60 bg-slate-900/60">
+          <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/50">
+            <p className="text-xs font-semibold text-slate-300">
+              Omnimedia AI Studio Hub
+            </p>
+            <p className="text-[10px] text-slate-500 mt-0.5">
+              v2.0 Enterprise Engine — Brief Group
+            </p>
+          </div>
         </div>
       </aside>
     </>
   );
 }
+
